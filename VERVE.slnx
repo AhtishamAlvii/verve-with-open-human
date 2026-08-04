@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="VERVE.Core/VERVE.Core.csproj" />
+  <Project Path="VERVE.Data/VERVE.Data.csproj" />
+  <Project Path="VERVE.Desktop/VERVE.Desktop.csproj" />
+  <Project Path="VERVE.Models/VERVE.Models.csproj" />
+  <Project Path="VERVE.Services/VERVE.Services.csproj" />
+  <Project Path="VERVE.Tests/VERVE.Tests.csproj" />
+</Solution>
