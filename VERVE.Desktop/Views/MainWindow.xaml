@@ -4,103 +4,53 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:views="clr-namespace:VERVE.Desktop.Views.Pages"
+
+    xmlns:toolbar="clr-namespace:VERVE.Desktop.Controls.Toolbar"
+    xmlns:core="clr-namespace:VERVE.Desktop.Controls.Core"
+    xmlns:timeline="clr-namespace:VERVE.Desktop.Controls.Timeline"
+
     mc:Ignorable="d"
 
+    Title="VERVE"
     Width="1400"
     Height="850"
-    Title="VERVE"
-
+    Background="#111111"
     WindowStartupLocation="CenterScreen"
-    ResizeMode="CanResize"
     WindowStyle="None"
-    AllowsTransparency="False"
-    Background="#111111">
+    ResizeMode="CanResize">
 
     <Grid>
 
-        <!-- ================= ROWS ================= -->
+        <!-- ROWS -->
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
+
+            <RowDefinition Height="58"/>
+
             <RowDefinition Height="*"/>
+
             <RowDefinition Height="45"/>
+
         </Grid.RowDefinitions>
 
-        <!-- ================= TITLE BAR ================= -->
+        <!-- ================================================= -->
+        <!-- TOOLBAR -->
+        <!-- ================================================= -->
 
-        <Border
-            x:Name="TitleBar"
-            Grid.Row="0"
-            Background="#1C1C1C"
-            MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+        <toolbar:Toolbar Grid.Row="0"/>
 
-            <Grid>
-
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Logo -->
-
-                <StackPanel
-                    Orientation="Horizontal"
-                    VerticalAlignment="Center"
-                    Margin="15,0">
-
-                    <Ellipse
-                        Width="12"
-                        Height="12"
-                        Fill="#4CAF50"/>
-
-                    <TextBlock
-                        Margin="10,0,0,0"
-                        Text="{Binding Title}"
-                        FontSize="18"
-                        FontWeight="SemiBold"
-                        Foreground="White"
-                        VerticalAlignment="Center"/>
-
-                </StackPanel>
-
-                <!-- Window Buttons -->
-
-                <StackPanel
-                    Grid.Column="1"
-                    Orientation="Horizontal">
-
-                    <Button
-                        x:Name="MinimizeButton"
-                        Width="45"
-                        Content="—"
-                        Click="MinimizeButton_Click"/>
-
-                    <Button
-                        x:Name="MaximizeButton"
-                        Width="45"
-                        Content="□"
-                        Click="MaximizeButton_Click"/>
-
-                    <Button
-                        x:Name="CloseButton"
-                        Width="45"
-                        Content="✕"
-                        Click="CloseButton_Click"/>
-
-                </StackPanel>
-
-            </Grid>
-
-        </Border>
-
-        <!-- ================= MAIN AREA ================= -->
+        <!-- ================================================= -->
+        <!-- MAIN -->
+        <!-- ================================================= -->
 
         <Grid Grid.Row="1">
 
             <Grid.ColumnDefinitions>
+
                 <ColumnDefinition Width="220"/>
+
                 <ColumnDefinition Width="*"/>
+
             </Grid.ColumnDefinitions>
 
             <!-- ================= SIDEBAR ================= -->
@@ -113,27 +63,27 @@
 
                     <Button
                         Style="{StaticResource SidebarButton}"
-                        Content="🏠  Home"/>
+                        Content="🏠 Home"/>
 
                     <Button
                         Style="{StaticResource SidebarButton}"
-                        Content="💬  Chat"/>
+                        Content="💬 Chat"/>
 
                     <Button
                         Style="{StaticResource SidebarButton}"
-                        Content="🎤  Voice"/>
+                        Content="🎤 Voice"/>
 
                     <Button
                         Style="{StaticResource SidebarButton}"
-                        Content="🧠  Memory"/>
+                        Content="🧠 Memory"/>
 
                     <Button
                         Style="{StaticResource SidebarButton}"
-                        Content="🤖  Skills"/>
+                        Content="🤖 Skills"/>
 
                     <Button
                         Style="{StaticResource SidebarButton}"
-                        Content="⚙  Settings"/>
+                        Content="⚙ Settings"/>
 
                 </StackPanel>
 
@@ -145,14 +95,39 @@
                 Grid.Column="1"
                 Background="#111111">
 
-                <ContentControl
-                    Content="{Binding CurrentPage}"/>
+                <Grid>
+
+                    <Grid.RowDefinitions>
+
+                        <RowDefinition Height="*"/>
+
+                        <RowDefinition Height="Auto"/>
+
+                    </Grid.RowDefinitions>
+
+                    <!-- Conversation Core -->
+
+                    <core:ConversationCore
+                        Grid.Row="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+
+                    <!-- Activity Timeline -->
+
+                    <timeline:ActivityTimeline
+                        Grid.Row="1"
+                        Margin="0,0,0,20"
+                        HorizontalAlignment="Center"/>
+
+                </Grid>
 
             </Border>
 
         </Grid>
 
-        <!-- ================= STATUS BAR ================= -->
+        <!-- ================================================= -->
+        <!-- STATUS BAR -->
+        <!-- ================================================= -->
 
         <Border
             Grid.Row="2"
@@ -161,22 +136,25 @@
             <Grid Margin="15,0">
 
                 <Grid.ColumnDefinitions>
+
                     <ColumnDefinition Width="*"/>
+
                     <ColumnDefinition Width="Auto"/>
+
                 </Grid.ColumnDefinitions>
 
                 <TextBlock
                     Text="{Binding Status}"
-                    Foreground="#AAAAAA"
                     VerticalAlignment="Center"
-                    FontSize="13"/>
+                    FontSize="13"
+                    Foreground="#AAAAAA"/>
 
                 <TextBlock
                     Grid.Column="1"
                     Text="{Binding Version}"
-                    Foreground="#AAAAAA"
                     VerticalAlignment="Center"
-                    FontSize="13"/>
+                    FontSize="13"
+                    Foreground="#AAAAAA"/>
 
             </Grid>
 

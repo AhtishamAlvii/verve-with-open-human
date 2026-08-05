@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System.Windows.Controls;
 using VERVE.Desktop.Services.Navigation;
+using VERVE.Desktop.Services.Core;
 using VERVE.Desktop.Views.Pages;
 
 namespace VERVE.Desktop.ViewModels;
@@ -8,10 +9,14 @@ namespace VERVE.Desktop.ViewModels;
 public partial class MainViewModel : ObservableObject
 {
     private readonly INavigationService _navigationService;
+    private readonly CoreStateService _coreStateService;
 
-    public MainViewModel(INavigationService navigationService)
+    public MainViewModel(
+    INavigationService navigationService,
+    CoreStateService coreStateService)
     {
         _navigationService = navigationService;
+        _coreStateService = coreStateService;
 
         if (_navigationService is NavigationService service)
         {
@@ -38,4 +43,6 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private UserControl currentPage = null!;
+
+    public CoreStateService CoreState => _coreStateService;
 }

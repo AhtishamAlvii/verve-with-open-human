@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="VERVE.Desktop.Controls.Core.Waveform"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Width="160"
+          Height="70">
+
+        <StackPanel
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+
+            <Rectangle x:Name="B1" Width="4" Height="18" Fill="#44D9FF" Margin="2" RadiusX="2" RadiusY="2"/>
+            <Rectangle x:Name="B2" Width="4" Height="34" Fill="#44D9FF" Margin="2" RadiusX="2" RadiusY="2"/>
+            <Rectangle x:Name="B3" Width="4" Height="48" Fill="#44D9FF" Margin="2" RadiusX="2" RadiusY="2"/>
+            <Rectangle x:Name="B4" Width="4" Height="58" Fill="#44D9FF" Margin="2" RadiusX="2" RadiusY="2"/>
+            <Rectangle x:Name="B5" Width="4" Height="48" Fill="#44D9FF" Margin="2" RadiusX="2" RadiusY="2"/>
+            <Rectangle x:Name="B6" Width="4" Height="34" Fill="#44D9FF" Margin="2" RadiusX="2" RadiusY="2"/>
+            <Rectangle x:Name="B7" Width="4" Height="18" Fill="#44D9FF" Margin="2" RadiusX="2" RadiusY="2"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

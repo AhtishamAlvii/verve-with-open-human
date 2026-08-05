@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="VERVE.Desktop.Controls.Core.OrbitParticles"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Width="380"
+          Height="380">
+
+        <Canvas>
+
+            <Ellipse x:Name="P1"
+                     Width="8"
+                     Height="8"
+                     Fill="#39D8FF"/>
+
+            <Ellipse x:Name="P2"
+                     Width="8"
+                     Height="8"
+                     Fill="#39D8FF"/>
+
+            <Ellipse x:Name="P3"
+                     Width="8"
+                     Height="8"
+                     Fill="#39D8FF"/>
+
+            <Ellipse x:Name="P4"
+                     Width="8"
+                     Height="8"
+                     Fill="#39D8FF"/>
+
+            <Ellipse x:Name="P5"
+                     Width="8"
+                     Height="8"
+                     Fill="#39D8FF"/>
+
+            <Ellipse x:Name="P6"
+                     Width="8"
+                     Height="8"
+                     Fill="#39D8FF"/>
+
+        </Canvas>
+
+    </Grid>
+
+</UserControl>

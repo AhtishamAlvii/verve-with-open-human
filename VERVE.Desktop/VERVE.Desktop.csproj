@@ -37,4 +37,24 @@
     <ProjectReference Include="..\VERVE.Services\VERVE.Services.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Assets\Fonts\" />
+    <Folder Include="Assets\Icons\" />
+    <Folder Include="Assets\Images\" />
+    <Folder Include="Assets\Sounds\" />
+    <Folder Include="Controls\Chat\" />
+    <Folder Include="Controls\Dock\" />
+    <Folder Include="Controls\Navigation\" />
+    <Folder Include="Controls\Panels\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Services\AI\" />
+    <Folder Include="Services\Audio\" />
+    <Folder Include="Services\Memory\" />
+    <Folder Include="Services\Theme\" />
+    <Folder Include="Services\Settings\" />
+    <Folder Include="Themes\Templates\" />
+    <Folder Include="Toolbar\" />
+    <Folder Include="Views\Dialogs\" />
+  </ItemGroup>
+
 </Project>

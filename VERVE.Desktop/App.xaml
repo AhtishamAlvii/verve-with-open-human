@@ -8,7 +8,23 @@
 
             <ResourceDictionary.MergedDictionaries>
 
-                <ResourceDictionary Source="Styles/Buttons.xaml"/>
+                <!-- Theme Colors -->
+                <ResourceDictionary Source="Themes/Colors/Colors.xaml"/>
+
+                <!-- Brushes -->
+                <ResourceDictionary Source="Themes/Brushers/Brushes.xaml"/>
+
+                <!-- Typography -->
+                <ResourceDictionary Source="Themes/Typography.xaml"/>
+
+                <!-- Icons -->
+                <ResourceDictionary Source="Themes/Icons.xaml"/>
+
+                <!-- Buttons -->
+                <ResourceDictionary Source="Themes/Buttons.xaml"/>
+
+                <!-- Animations -->
+                <ResourceDictionary Source="Themes/Animations.xaml"/>
 
             </ResourceDictionary.MergedDictionaries>
 
