@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="VERVE.Desktop.Views.Pages.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#111111">
+
+    <Grid>
+
+        <StackPanel
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+
+            <!-- AI Orb -->
+
+            <Border
+                Width="180"
+                Height="180"
+                CornerRadius="90"
+                Background="#1F8FFF"
+                BorderBrush="#66B8FF"
+                BorderThickness="4">
+
+                <TextBlock
+                    Text="🎤"
+                    FontSize="70"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+
+            </Border>
+
+            <!-- Title -->
+
+            <TextBlock
+                Margin="0,35,0,0"
+                Text="VERVE AI"
+                FontSize="34"
+                FontWeight="Bold"
+                Foreground="White"
+                HorizontalAlignment="Center"/>
+
+            <!-- Status -->
+
+            <TextBlock
+                Margin="0,12,0,0"
+                Text="Ready to assist you"
+                FontSize="18"
+                Foreground="#AAAAAA"
+                HorizontalAlignment="Center"/>
+
+            <!-- Hint -->
+
+            <TextBlock
+                Margin="0,40,0,0"
+                Text="Click the microphone to begin"
+                FontSize="15"
+                Foreground="#666666"
+                HorizontalAlignment="Center"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>
