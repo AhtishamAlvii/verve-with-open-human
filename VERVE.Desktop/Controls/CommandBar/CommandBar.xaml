@@ -67,15 +67,25 @@
             <!-- Text -->
 
             <TextBox
-                Grid.Column="1"
-                Margin="15,0"
-                Background="Transparent"
-                BorderThickness="0"
-                Foreground="White"
-                FontSize="16"
-                CaretBrush="White"
-                VerticalContentAlignment="Center"
-                Text="{Binding CommandText, UpdateSourceTrigger=PropertyChanged}" />
+    Grid.Column="1"
+    Margin="15,0"
+    Background="Transparent"
+    BorderThickness="0"
+    Foreground="White"
+    FontSize="16"
+    CaretBrush="White"
+    VerticalContentAlignment="Center"
+    Text="{Binding CommandText, UpdateSourceTrigger=PropertyChanged}">
+
+                <TextBox.InputBindings>
+
+                    <KeyBinding
+            Key="Enter"
+            Command="{Binding SendCommand}" />
+
+                </TextBox.InputBindings>
+
+            </TextBox>
 
             <!-- Send -->
 

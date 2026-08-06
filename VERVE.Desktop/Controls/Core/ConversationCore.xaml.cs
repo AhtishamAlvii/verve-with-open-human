@@ -3,12 +3,17 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using VERVE.Desktop.Models;
 using VERVE.Desktop.Services.Core;
+using VERVE.Desktop.Services.Animation;
 
 namespace VERVE.Desktop.Controls.Core;
 
 public partial class ConversationCore : UserControl
 {
     private CoreStateService? _state;
+    private readonly AnimationService? _animation;
+
+    private double _outerAngle;
+    private double _innerAngle;
 
     // Constructor used by XAML Designer and WPF
     public ConversationCore()
@@ -17,11 +22,17 @@ public partial class ConversationCore : UserControl
     }
 
     // Constructor used by Dependency Injection
-    public ConversationCore(CoreStateService state) : this()
+    public ConversationCore(
+    CoreStateService state,
+    AnimationService animation) : this()
     {
         _state = state;
+        _animation = animation;
 
         _state.PropertyChanged += StateChanged;
+
+        _animation.Tick += OnAnimationTick;
+        _animation.Start();
 
         UpdateState(_state.CurrentState);
     }
@@ -79,5 +90,22 @@ public partial class ConversationCore : UserControl
                 InnerRing.Stroke = Brushes.DarkGray;
                 break;
         }
+    }
+    private void OnAnimationTick(double angle)
+    {
+        Dispatcher.Invoke(() =>
+        {
+            _outerAngle += 0.6;
+            _innerAngle -= 0.35;
+
+            if (_outerAngle >= 360)
+                _outerAngle = 0;
+
+            if (_innerAngle <= -360)
+                _innerAngle = 0;
+
+            OuterRingRotate.Angle = _outerAngle;
+            InnerRingRotate.Angle = _innerAngle;
+        });
     }
 }

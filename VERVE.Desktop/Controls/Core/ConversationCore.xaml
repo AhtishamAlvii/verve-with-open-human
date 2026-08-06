@@ -13,7 +13,7 @@
         <Ellipse Width="520"
                  Height="520"
                  Fill="#1233D6FF"
-                 Opacity=".35"/>
+                 Opacity="0.35"/>
 
         <!-- Outer Ring -->
         <Ellipse x:Name="OuterRing"
@@ -24,26 +24,25 @@
                  Fill="Transparent">
 
             <Ellipse.RenderTransform>
-                <RotateTransform x:Name="OuterRotate"
+                <RotateTransform x:Name="OuterRingRotate"
                                  CenterX="215"
                                  CenterY="215"/>
             </Ellipse.RenderTransform>
 
         </Ellipse>
 
-        <!-- Middle Ring -->
+        <!-- Inner Ring -->
         <Ellipse x:Name="InnerRing"
-         Width="340"
-         Height="340"
-         Stroke="#40FFFFFF"
-         StrokeThickness="2"
-         Fill="Transparent">
+                 Width="340"
+                 Height="340"
+                 Stroke="#40FFFFFF"
+                 StrokeThickness="2"
+                 Fill="Transparent">
 
             <Ellipse.RenderTransform>
-                <RotateTransform
-            x:Name="MiddleRotate"
-            CenterX="170"
-            CenterY="170"/>
+                <RotateTransform x:Name="InnerRingRotate"
+                                 CenterX="170"
+                                 CenterY="170"/>
             </Ellipse.RenderTransform>
 
         </Ellipse>
@@ -57,40 +56,33 @@
                 BorderThickness="2">
 
             <Border.Effect>
-
-                <DropShadowEffect
-                    BlurRadius="35"
-                    ShadowDepth="0"
-                    Color="#33D6FF"/>
-
+                <DropShadowEffect BlurRadius="35"
+                                  ShadowDepth="0"
+                                  Color="#33D6FF"/>
             </Border.Effect>
 
-            <StackPanel
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center">
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
 
-                <TextBlock
-                    Text="VERVE"
-                    FontSize="34"
-                    FontWeight="Bold"
-                    Foreground="White"
-                    HorizontalAlignment="Center"/>
+                <TextBlock Text="VERVE"
+                           FontSize="34"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
 
-                <TextBlock
-                    Margin="0,10,0,0"
-                    Text="Ready"
-                    FontSize="15"
-                    Foreground="#8EA0B5"
-                    HorizontalAlignment="Center"/>
+                <TextBlock Text="Ready"
+                           Margin="0,10,0,0"
+                           FontSize="15"
+                           Foreground="#8EA0B5"
+                           HorizontalAlignment="Center"/>
 
             </StackPanel>
 
         </Border>
 
         <!-- Waveform -->
-        <local:Waveform
-            VerticalAlignment="Bottom"
-            Margin="0,0,0,40"/>
+        <local:Waveform VerticalAlignment="Bottom"
+                        Margin="0,0,0,40"/>
 
     </Grid>
 

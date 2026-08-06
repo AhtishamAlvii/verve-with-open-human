@@ -87,14 +87,16 @@
                 <!-- CHAT -->
 
                 <chat:ChatStream
-                    Grid.Row="1"
-                    Margin="30,10"/>
+    Grid.Row="1"
+    Margin="30,10"
+    DataContext="{Binding Chat}"/>
 
                 <!-- COMMAND -->
 
                 <command:CommandBar
     Grid.Row="2"
-    Margin="40,0,40,25"/>
+    Margin="40,0,40,25"
+    DataContext="{Binding CommandBar}"/>
 
             </Grid>
 

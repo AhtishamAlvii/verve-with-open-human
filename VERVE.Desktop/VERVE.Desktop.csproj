@@ -45,16 +45,16 @@
     <Folder Include="Assets\Sounds\" />
     <Folder Include="Controls\Dock\" />
     <Folder Include="Controls\Navigation\" />
+    <Folder Include="Controls\Shared\" />
     <Folder Include="Controls\Panels\" />
     <Folder Include="Helpers\" />
-    <Folder Include="Services\AI\" />
-    <Folder Include="Services\Audio\" />
-    <Folder Include="Services\Memory\" />
+    <Folder Include="Services\Storage\" />
     <Folder Include="Services\Theme\" />
     <Folder Include="Services\Settings\" />
     <Folder Include="Themes\Templates\" />
     <Folder Include="Toolbar\" />
     <Folder Include="Views\Dialogs\" />
+    <Folder Include="Views\Windows\" />
   </ItemGroup>
 
 </Project>
