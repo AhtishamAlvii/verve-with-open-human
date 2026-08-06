@@ -1,45 +1,36 @@
 ﻿using System;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Animation;
-using System.Windows.Shapes;
+using System.Windows.Threading;
 
-namespace VERVE.Desktop.Controls.Core
+namespace VERVE.Desktop.Controls.Core;
+
+public partial class Waveform : UserControl
 {
-    public partial class Waveform : UserControl
+    private readonly DispatcherTimer _timer = new();
+    private readonly Random _random = new();
+
+    public Waveform()
     {
-        private readonly Random random = new();
+        InitializeComponent();
 
-        public Waveform()
-        {
-            InitializeComponent();
+        _timer.Interval = TimeSpan.FromMilliseconds(120);
+        _timer.Tick += Timer_Tick;
+        _timer.Start();
+    }
 
-            Loaded += Waveform_Loaded;
-        }
+    private void Timer_Tick(object? sender, EventArgs e)
+    {
+        Animate(B1);
+        Animate(B2);
+        Animate(B3);
+        Animate(B4);
+        Animate(B5);
+        Animate(B6);
+        Animate(B7);
+    }
 
-        private void Waveform_Loaded(object sender, RoutedEventArgs e)
-        {
-            Animate(B1);
-            Animate(B2);
-            Animate(B3);
-            Animate(B4);
-            Animate(B5);
-            Animate(B6);
-            Animate(B7);
-        }
-
-        private void Animate(Rectangle bar)
-        {
-            DoubleAnimation animation = new()
-            {
-                From = 10,
-                To = random.Next(20, 60),
-                Duration = TimeSpan.FromMilliseconds(random.Next(250, 550)),
-                AutoReverse = true,
-                RepeatBehavior = RepeatBehavior.Forever
-            };
-
-            bar.BeginAnimation(HeightProperty, animation);
-        }
+    private void Animate(System.Windows.Shapes.Rectangle bar)
+    {
+        bar.Height = _random.Next(12, 60);
     }
 }

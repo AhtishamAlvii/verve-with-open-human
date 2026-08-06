@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System.Windows.Controls;
-using VERVE.Desktop.Services.Navigation;
 using VERVE.Desktop.Services.Core;
+using VERVE.Desktop.Services.Navigation;
 using VERVE.Desktop.Views.Pages;
 
 namespace VERVE.Desktop.ViewModels;
@@ -12,11 +12,16 @@ public partial class MainViewModel : ObservableObject
     private readonly CoreStateService _coreStateService;
 
     public MainViewModel(
-    INavigationService navigationService,
-    CoreStateService coreStateService)
+        INavigationService navigationService,
+        CoreStateService coreStateService,
+        ChatStreamViewModel chatStreamViewModel,
+        CommandBarViewModel commandBarViewModel)
     {
         _navigationService = navigationService;
         _coreStateService = coreStateService;
+
+        Chat = chatStreamViewModel;
+        CommandBar = commandBarViewModel;
 
         if (_navigationService is NavigationService service)
         {
@@ -45,4 +50,9 @@ public partial class MainViewModel : ObservableObject
     private UserControl currentPage = null!;
 
     public CoreStateService CoreState => _coreStateService;
+
+    // Shared child ViewModels
+    public ChatStreamViewModel Chat { get; }
+
+    public CommandBarViewModel CommandBar { get; }
 }

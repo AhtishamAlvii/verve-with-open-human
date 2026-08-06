@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using VERVE.Desktop.Controls.Chat;
 using VERVE.Desktop.Services.Core;
 using VERVE.Desktop.Services.Navigation;
 using VERVE.Desktop.ViewModels;
@@ -10,14 +11,15 @@ public static class ServiceRegistration
 {
     public static IServiceCollection AddVerveServices(this IServiceCollection services)
     {
-        // Navigation
+        // Services
         services.AddSingleton<INavigationService, NavigationService>();
-
-        // Core AI State
         services.AddSingleton<CoreStateService>();
 
         // ViewModels
         services.AddSingleton<MainViewModel>();
+        services.AddSingleton<ConversationCoreViewModel>();
+        services.AddSingleton<ChatStreamViewModel>();
+        services.AddSingleton<CommandBarViewModel>();
 
         // Windows
         services.AddSingleton<MainWindow>();

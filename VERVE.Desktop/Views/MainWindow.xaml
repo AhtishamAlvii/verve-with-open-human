@@ -6,134 +6,111 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 
     xmlns:toolbar="clr-namespace:VERVE.Desktop.Controls.Toolbar"
-    xmlns:core="clr-namespace:VERVE.Desktop.Controls.Core"
-    xmlns:timeline="clr-namespace:VERVE.Desktop.Controls.Timeline"
+    xmlns:ai="clr-namespace:VERVE.Desktop.Controls.Core"
+    xmlns:chat="clr-namespace:VERVE.Desktop.Controls.Chat"
+    xmlns:command="clr-namespace:VERVE.Desktop.Controls.CommandBar"
+    xmlns:shell="clr-namespace:VERVE.Desktop.Controls.Shell"
+    xmlns:bg="clr-namespace:VERVE.Desktop.Controls.Background"
+    xmlns:fx="clr-namespace:VERVE.Desktop.Controls.Effects"
 
     mc:Ignorable="d"
 
     Title="VERVE"
-    Width="1400"
-    Height="850"
-    Background="#111111"
+    Width="1600"
+    Height="950"
+    Background="#0E1117"
     WindowStartupLocation="CenterScreen"
     WindowStyle="None"
     ResizeMode="CanResize">
 
     <Grid>
 
-        <!-- ROWS -->
-
         <Grid.RowDefinitions>
-
             <RowDefinition Height="58"/>
-
             <RowDefinition Height="*"/>
-
-            <RowDefinition Height="45"/>
-
+            <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
-        <!-- ================================================= -->
-        <!-- TOOLBAR -->
-        <!-- ================================================= -->
+        <!-- Animated Background -->
+        <bg:AnimatedBackground Grid.RowSpan="3"/>
+
+        <!-- Global Glow -->
+        <fx:GlowLayer
+        Grid.RowSpan="3"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"/>
+
+
+        <!-- TOP BAR -->
 
         <toolbar:Toolbar Grid.Row="0"/>
 
-        <!-- ================================================= -->
         <!-- MAIN -->
-        <!-- ================================================= -->
 
         <Grid Grid.Row="1">
 
             <Grid.ColumnDefinitions>
 
-                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="260"/>
 
                 <ColumnDefinition Width="*"/>
 
+                <ColumnDefinition Width="280"/>
+
             </Grid.ColumnDefinitions>
 
-            <!-- ================= SIDEBAR ================= -->
+            <!-- LEFT -->
 
-            <Border
-                Grid.Column="0"
-                Background="#181818">
+            <shell:LeftPanel Grid.Column="0"/>
 
-                <StackPanel Margin="15">
+            <!-- CENTER -->
 
-                    <Button
-                        Style="{StaticResource SidebarButton}"
-                        Content="🏠 Home"/>
+            <Grid Grid.Column="1">
 
-                    <Button
-                        Style="{StaticResource SidebarButton}"
-                        Content="💬 Chat"/>
+                <Grid.RowDefinitions>
 
-                    <Button
-                        Style="{StaticResource SidebarButton}"
-                        Content="🎤 Voice"/>
+                    <RowDefinition Height="3*"/>
 
-                    <Button
-                        Style="{StaticResource SidebarButton}"
-                        Content="🧠 Memory"/>
+                    <RowDefinition Height="2*"/>
 
-                    <Button
-                        Style="{StaticResource SidebarButton}"
-                        Content="🤖 Skills"/>
+                    <RowDefinition Height="Auto"/>
 
-                    <Button
-                        Style="{StaticResource SidebarButton}"
-                        Content="⚙ Settings"/>
+                </Grid.RowDefinitions>
 
-                </StackPanel>
+                <!-- AI CORE -->
 
-            </Border>
+                <ai:ConversationCore
+                    Grid.Row="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
 
-            <!-- ================= CONTENT ================= -->
+                <!-- CHAT -->
 
-            <Border
-                Grid.Column="1"
-                Background="#111111">
+                <chat:ChatStream
+                    Grid.Row="1"
+                    Margin="30,10"/>
 
-                <Grid>
+                <!-- COMMAND -->
 
-                    <Grid.RowDefinitions>
+                <command:CommandBar
+    Grid.Row="2"
+    Margin="40,0,40,25"/>
 
-                        <RowDefinition Height="*"/>
+            </Grid>
 
-                        <RowDefinition Height="Auto"/>
+            <!-- RIGHT -->
 
-                    </Grid.RowDefinitions>
-
-                    <!-- Conversation Core -->
-
-                    <core:ConversationCore
-                        Grid.Row="0"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"/>
-
-                    <!-- Activity Timeline -->
-
-                    <timeline:ActivityTimeline
-                        Grid.Row="1"
-                        Margin="0,0,0,20"
-                        HorizontalAlignment="Center"/>
-
-                </Grid>
-
-            </Border>
+            <shell:RightPanel Grid.Column="2"/>
 
         </Grid>
 
-        <!-- ================================================= -->
-        <!-- STATUS BAR -->
-        <!-- ================================================= -->
+        <!-- STATUS -->
 
         <Border
             Grid.Row="2"
-            Background="#1C1C1C">
+            Background="#171A20">
 
-            <Grid Margin="15,0">
+            <Grid Margin="20,0">
 
                 <Grid.ColumnDefinitions>
 
@@ -144,17 +121,15 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock
-                    Text="{Binding Status}"
                     VerticalAlignment="Center"
-                    FontSize="13"
-                    Foreground="#AAAAAA"/>
+                    Text="{Binding Status}"
+                    Foreground="#B8C0CC"/>
 
                 <TextBlock
                     Grid.Column="1"
-                    Text="{Binding Version}"
                     VerticalAlignment="Center"
-                    FontSize="13"
-                    Foreground="#AAAAAA"/>
+                    Text="{Binding Version}"
+                    Foreground="#B8C0CC"/>
 
             </Grid>
 

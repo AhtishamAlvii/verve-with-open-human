@@ -41,8 +41,8 @@
     <Folder Include="Assets\Fonts\" />
     <Folder Include="Assets\Icons\" />
     <Folder Include="Assets\Images\" />
+    <Folder Include="Assets\Backgrounds\" />
     <Folder Include="Assets\Sounds\" />
-    <Folder Include="Controls\Chat\" />
     <Folder Include="Controls\Dock\" />
     <Folder Include="Controls\Navigation\" />
     <Folder Include="Controls\Panels\" />

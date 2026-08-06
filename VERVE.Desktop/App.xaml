@@ -8,23 +8,23 @@
 
             <ResourceDictionary.MergedDictionaries>
 
-                <!-- Theme Colors -->
+                <!-- Existing -->
                 <ResourceDictionary Source="Themes/Colors/Colors.xaml"/>
-
-                <!-- Brushes -->
-                <ResourceDictionary Source="Themes/Brushers/Brushes.xaml"/>
+                <ResourceDictionary Source="Themes/Brushes/Brushes.xaml"/>
 
                 <!-- Typography -->
                 <ResourceDictionary Source="Themes/Typography.xaml"/>
-
-                <!-- Icons -->
-                <ResourceDictionary Source="Themes/Icons.xaml"/>
 
                 <!-- Buttons -->
                 <ResourceDictionary Source="Themes/Buttons.xaml"/>
 
                 <!-- Animations -->
                 <ResourceDictionary Source="Themes/Animations.xaml"/>
+
+                <!-- NEW -->
+                <ResourceDictionary Source="Themes/Glass/GlassPanel.xaml"/>
+                <ResourceDictionary Source="Themes/Glass/Glow.xaml"/>
+                <ResourceDictionary Source="Themes/Glass/Text.xaml"/>
 
             </ResourceDictionary.MergedDictionaries>
 

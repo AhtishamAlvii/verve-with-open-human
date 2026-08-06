@@ -56,4 +56,9 @@ public partial class MainWindow : Window
             DragMove();
         }
     }
+
+    private void ChatStream_Loaded(object sender, RoutedEventArgs e)
+    {
+
+    }
 }
