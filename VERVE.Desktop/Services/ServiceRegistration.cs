@@ -19,6 +19,7 @@ public static class ServiceRegistration
         services.AddSingleton<INavigationService, NavigationService>();
         services.AddSingleton<CoreStateService>();
         services.AddSingleton<AnimationService>();
+        services.AddSingleton<CoreAnimationService>();
         services.AddSingleton<IAIService, AIService>();
         services.AddSingleton<IMemoryService, MemoryService>();
 

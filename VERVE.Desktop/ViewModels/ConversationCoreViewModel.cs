@@ -10,32 +10,29 @@ public partial class ConversationCoreViewModel : BaseViewModel
 {
     private readonly CoreStateService _core;
     private readonly AnimationService _animation;
-    private readonly RingAnimator _ringAnimator = new();
+    private readonly CoreAnimationService _coreAnimation;
 
     public ConversationCoreViewModel(
         CoreStateService core,
-        AnimationService animation)
+        AnimationService animation,
+        CoreAnimationService coreAnimation)
     {
         _core = core;
         _animation = animation;
+        _coreAnimation = coreAnimation;
 
         Status = "Ready";
 
         OuterBrush = Brushes.DeepSkyBlue;
         InnerBrush = Brushes.Cyan;
 
-        _core.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(CoreStateService.CurrentState))
-            {
-                UpdateState(_core.CurrentState);
-            }
-        };
+        _core.PropertyChanged += OnCoreStateChanged;
 
         _animation.Tick += OnAnimationTick;
         _animation.Start();
 
         UpdateState(_core.CurrentState);
+        _coreAnimation.ApplyState(_core.CurrentState);
     }
 
     // ------------------------
@@ -67,13 +64,36 @@ public partial class ConversationCoreViewModel : BaseViewModel
     [ObservableProperty]
     private double amplitude;
 
+    // ------------------------
+    // State
+    // ------------------------
+
+    private void OnCoreStateChanged(
+        object? sender,
+        System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(CoreStateService.CurrentState))
+            return;
+
+        UpdateState(_core.CurrentState);
+        _coreAnimation.ApplyState(_core.CurrentState);
+    }
+
+    // ------------------------
+    // Animation
+    // ------------------------
+
     private void OnAnimationTick(double _)
     {
-        _ringAnimator.Update();
+        _coreAnimation.Update();
 
-        OuterRotation = _ringAnimator.OuterAngle;
-        InnerRotation = _ringAnimator.InnerAngle;
+        OuterRotation = _coreAnimation.Rings.OuterAngle;
+        InnerRotation = _coreAnimation.Rings.InnerAngle;
     }
+
+    // ------------------------
+    // Visual State
+    // ------------------------
 
     private void UpdateState(CoreState state)
     {
@@ -83,49 +103,42 @@ public partial class ConversationCoreViewModel : BaseViewModel
                 Status = "Ready";
                 OuterBrush = Brushes.DeepSkyBlue;
                 InnerBrush = Brushes.Cyan;
-                _ringAnimator.SetSpeed(0.60, -0.35);
                 break;
 
             case CoreState.Listening:
                 Status = "Listening...";
                 OuterBrush = Brushes.Cyan;
                 InnerBrush = Brushes.White;
-                _ringAnimator.SetSpeed(1.20, -0.80);
                 break;
 
             case CoreState.Thinking:
                 Status = "Thinking...";
                 OuterBrush = Brushes.MediumPurple;
                 InnerBrush = Brushes.Violet;
-                _ringAnimator.SetSpeed(2.20, -1.60);
                 break;
 
             case CoreState.Speaking:
                 Status = "Speaking...";
                 OuterBrush = Brushes.LimeGreen;
                 InnerBrush = Brushes.SpringGreen;
-                _ringAnimator.SetSpeed(1.50, -1.00);
                 break;
 
             case CoreState.Working:
                 Status = "Working...";
                 OuterBrush = Brushes.Gold;
                 InnerBrush = Brushes.Khaki;
-                _ringAnimator.SetSpeed(3.00, -2.20);
                 break;
 
             case CoreState.Error:
                 Status = "Error";
                 OuterBrush = Brushes.Red;
                 InnerBrush = Brushes.OrangeRed;
-                _ringAnimator.SetSpeed(4.00, -3.00);
                 break;
 
             case CoreState.Muted:
                 Status = "Muted";
                 OuterBrush = Brushes.Gray;
                 InnerBrush = Brushes.DarkGray;
-                _ringAnimator.SetSpeed(0.15, -0.10);
                 break;
         }
     }
