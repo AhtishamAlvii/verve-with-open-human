@@ -6,7 +6,7 @@ using VERVE.Desktop.Views.Pages;
 
 namespace VERVE.Desktop.ViewModels;
 
-public partial class MainViewModel : ObservableObject
+public partial class MainViewModel : BaseViewModel
 {
     private readonly INavigationService _navigationService;
     private readonly CoreStateService _coreStateService;
@@ -14,12 +14,14 @@ public partial class MainViewModel : ObservableObject
     public MainViewModel(
         INavigationService navigationService,
         CoreStateService coreStateService,
+        ConversationCoreViewModel conversationCoreViewModel,
         ChatStreamViewModel chatStreamViewModel,
         CommandBarViewModel commandBarViewModel)
     {
         _navigationService = navigationService;
         _coreStateService = coreStateService;
 
+        ConversationCore = conversationCoreViewModel;
         Chat = chatStreamViewModel;
         CommandBar = commandBarViewModel;
 
@@ -51,7 +53,9 @@ public partial class MainViewModel : ObservableObject
 
     public CoreStateService CoreState => _coreStateService;
 
-    // Shared child ViewModels
+    // Child ViewModels
+    public ConversationCoreViewModel ConversationCore { get; }
+
     public ChatStreamViewModel Chat { get; }
 
     public CommandBarViewModel CommandBar { get; }

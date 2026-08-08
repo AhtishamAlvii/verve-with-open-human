@@ -6,83 +6,135 @@
     <Grid Width="620"
           Height="620">
 
-        <!-- Orbit Particles -->
-        <local:OrbitParticles/>
+        <!-- Core Glow -->
+        <local:CoreGlow/>
 
-        <!-- Outer Glow -->
-        <Ellipse Width="520"
-                 Height="520"
-                 Fill="#1233D6FF"
-                 Opacity="0.35"/>
+        <!-- Floating Particles -->
+        <local:ParticleLayer/>
 
-        <!-- Outer Ring -->
-        <Ellipse x:Name="OuterRing"
-                 Width="430"
-                 Height="430"
-                 Stroke="#33D6FF"
-                 StrokeThickness="3"
-                 Fill="Transparent">
+        <!-- Energy Rings -->
+        <!-- ========================= -->
+        <!-- OUTER RING -->
+        <!-- ========================= -->
+
+        <Ellipse Width="430"
+         Height="430"
+         Stroke="{Binding OuterBrush}"
+         StrokeThickness="4"
+         StrokeDashArray="2 10"
+         Fill="Transparent">
 
             <Ellipse.RenderTransform>
-                <RotateTransform x:Name="OuterRingRotate"
-                                 CenterX="215"
-                                 CenterY="215"/>
+                <RotateTransform
+            Angle="{Binding OuterRotation}"
+            CenterX="215"
+            CenterY="215"/>
+            </Ellipse.RenderTransform>
+
+            <Ellipse.Effect>
+                <DropShadowEffect
+            BlurRadius="18"
+            ShadowDepth="0"
+            Color="#4CCBFF"/>
+            </Ellipse.Effect>
+
+        </Ellipse>
+
+        <!-- ========================= -->
+        <!-- MIDDLE RING -->
+        <!-- ========================= -->
+
+        <Ellipse Width="390"
+         Height="390"
+         Stroke="#33FFFFFF"
+         StrokeThickness="2"
+         StrokeDashArray="1 7"
+         Fill="Transparent">
+
+            <Ellipse.RenderTransform>
+                <RotateTransform
+            Angle="{Binding InnerRotation}"
+            CenterX="195"
+            CenterY="195"/>
             </Ellipse.RenderTransform>
 
         </Ellipse>
 
-        <!-- Inner Ring -->
-        <Ellipse x:Name="InnerRing"
-                 Width="340"
-                 Height="340"
-                 Stroke="#40FFFFFF"
-                 StrokeThickness="2"
-                 Fill="Transparent">
+        <!-- ========================= -->
+        <!-- INNER RING -->
+        <!-- ========================= -->
+
+        <Ellipse Width="340"
+         Height="340"
+         Stroke="{Binding InnerBrush}"
+         StrokeThickness="2.5"
+         StrokeDashArray="3 12"
+         Fill="Transparent">
 
             <Ellipse.RenderTransform>
-                <RotateTransform x:Name="InnerRingRotate"
-                                 CenterX="170"
-                                 CenterY="170"/>
+                <RotateTransform
+            Angle="{Binding OuterRotation}"
+            CenterX="170"
+            CenterY="170"/>
             </Ellipse.RenderTransform>
+
+            <Ellipse.Effect>
+                <DropShadowEffect
+            BlurRadius="12"
+            ShadowDepth="0"
+            Color="#66BFFF"/>
+            </Ellipse.Effect>
 
         </Ellipse>
 
-        <!-- Inner Core -->
+        <!-- Center AI Core -->
         <Border Width="220"
                 Height="220"
                 CornerRadius="110"
-                Background="#161B22"
-                BorderBrush="#33D6FF"
+                Background="#171C25"
+                BorderBrush="#4ABFFF"
                 BorderThickness="2">
 
             <Border.Effect>
-                <DropShadowEffect BlurRadius="35"
+                <DropShadowEffect BlurRadius="40"
                                   ShadowDepth="0"
-                                  Color="#33D6FF"/>
+                                  Color="#44BFFF"/>
             </Border.Effect>
 
-            <StackPanel HorizontalAlignment="Center"
-                        VerticalAlignment="Center">
+            <Grid>
 
-                <TextBlock Text="VERVE"
-                           FontSize="34"
-                           FontWeight="Bold"
-                           Foreground="White"
-                           HorizontalAlignment="Center"/>
+                <!-- Inner Energy -->
+                <Ellipse Width="170"
+                         Height="170"
+                         Fill="#2233D6FF"
+                         Opacity="0.55"/>
 
-                <TextBlock Text="Ready"
-                           Margin="0,10,0,0"
-                           FontSize="15"
-                           Foreground="#8EA0B5"
-                           HorizontalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center"
+                            HorizontalAlignment="Center">
 
-            </StackPanel>
+                    <TextBlock Text="VERVE"
+                               FontSize="36"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="{Binding Status}"
+                               Margin="0,8,0,0"
+                               FontSize="14"
+                               Foreground="#89A6C5"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Grid>
 
         </Border>
 
-        <!-- Waveform -->
-        <local:Waveform VerticalAlignment="Bottom"
-                        Margin="0,0,0,40"/>
+        <!-- Voice Visualizer -->
+        <local:VoiceVisualizer
+            VerticalAlignment="Bottom"
+            HorizontalAlignment="Center"
+            Margin="0,0,0,35"/>
 
     </Grid>
 

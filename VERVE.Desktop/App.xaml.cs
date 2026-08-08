@@ -2,6 +2,7 @@
 using VERVE.Desktop.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System;
 using System.Windows;
 using VERVE.Desktop.Views;
 
@@ -9,7 +10,10 @@ namespace VERVE.Desktop;
 
 public partial class App : Application
 {
-    public static IHost? Host { get; private set; }
+    public static IHost Host { get; private set; } = null!;
+
+    // NEW
+    public static IServiceProvider Services => Host.Services;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -21,14 +25,14 @@ public partial class App : Application
 
         Log.Information("========== VERVE Started ==========");
 
-        var mainWindow = Host.Services.GetRequiredService<MainWindow>();
+        var mainWindow = Services.GetRequiredService<MainWindow>();
 
         mainWindow.Show();
     }
 
     private void App_DispatcherUnhandledException(
-    object sender,
-    System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
+        object sender,
+        System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
     {
         Log.Error(e.Exception, "Unhandled exception");
 
@@ -46,7 +50,7 @@ public partial class App : Application
         if (Host != null)
             await Host.StopAsync();
 
-        Host?.Dispose();
+        Host.Dispose();
 
         base.OnExit(e);
     }

@@ -48,6 +48,7 @@
     <Folder Include="Controls\Shared\" />
     <Folder Include="Controls\Panels\" />
     <Folder Include="Helpers\" />
+    <Folder Include="Desktop-specific services\" />
     <Folder Include="Services\Storage\" />
     <Folder Include="Services\Theme\" />
     <Folder Include="Services\Settings\" />

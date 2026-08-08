@@ -1,0 +1,79 @@
+﻿<UserControl x:Class="VERVE.Desktop.Controls.Core.EnergyRing"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Width="480"
+          Height="480"
+          IsHitTestVisible="False">
+
+        <!-- OUTER RING -->
+
+        <Ellipse Width="430"
+                 Height="430"
+                 Stroke="{Binding OuterBrush}"
+                 StrokeThickness="4"
+                 StrokeDashArray="2 10"
+                 Fill="Transparent">
+
+            <Ellipse.RenderTransform>
+                <RotateTransform
+                    Angle="{Binding OuterRotation}"
+                    CenterX="215"
+                    CenterY="215"/>
+            </Ellipse.RenderTransform>
+
+            <Ellipse.Effect>
+                <DropShadowEffect
+                    BlurRadius="18"
+                    ShadowDepth="0"
+                    Color="#4CCBFF"/>
+            </Ellipse.Effect>
+
+        </Ellipse>
+
+        <!-- MIDDLE RING -->
+
+        <Ellipse Width="390"
+                 Height="390"
+                 Stroke="#33FFFFFF"
+                 StrokeThickness="2"
+                 StrokeDashArray="1 7"
+                 Fill="Transparent">
+
+            <Ellipse.RenderTransform>
+                <RotateTransform
+                    Angle="{Binding InnerRotation}"
+                    CenterX="195"
+                    CenterY="195"/>
+            </Ellipse.RenderTransform>
+
+        </Ellipse>
+
+        <!-- INNER RING -->
+
+        <Ellipse Width="340"
+                 Height="340"
+                 Stroke="{Binding InnerBrush}"
+                 StrokeThickness="2.5"
+                 StrokeDashArray="3 12"
+                 Fill="Transparent">
+
+            <Ellipse.RenderTransform>
+                <RotateTransform
+                    Angle="{Binding OuterRotation}"
+                    CenterX="170"
+                    CenterY="170"/>
+            </Ellipse.RenderTransform>
+
+            <Ellipse.Effect>
+                <DropShadowEffect
+                    BlurRadius="12"
+                    ShadowDepth="0"
+                    Color="#66BFFF"/>
+            </Ellipse.Effect>
+
+        </Ellipse>
+
+    </Grid>
+
+</UserControl>

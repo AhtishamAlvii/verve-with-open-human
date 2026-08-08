@@ -19,4 +19,12 @@
     <ProjectReference Include="..\VERVE.Models\VERVE.Models.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="AI\" />
+    <Folder Include="Interfaces\" />
+    <Folder Include="Memory\" />
+    <Folder Include="Models\" />
+    <Folder Include="Services\" />
+  </ItemGroup>
+
 </Project>
