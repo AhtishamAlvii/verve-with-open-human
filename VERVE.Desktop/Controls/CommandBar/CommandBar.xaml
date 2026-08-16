@@ -22,37 +22,38 @@
             <!-- Microphone -->
 
             <Button Grid.Column="0"
-                    Width="48"
-                    Height="48"
-                    FontSize="18"
-                    Content="🎤"
-                    Background="#222A35"
-                    Foreground="White"
-                    BorderThickness="0"
-                    Cursor="Hand">
+        Width="48"
+        Height="48"
+        FontSize="18"
+        Content="🎤"
+        Command="{Binding ToggleMicrophoneCommand}"
+        Background="#222A35"
+        Foreground="White"
+        BorderThickness="0"
+        Cursor="Hand">
 
                 <Button.Template>
 
                     <ControlTemplate TargetType="Button">
 
                         <Border x:Name="Root"
-                                Background="{TemplateBinding Background}"
-                                CornerRadius="24">
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="24">
 
                             <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
 
                         </Border>
 
                         <ControlTemplate.Triggers>
 
                             <Trigger Property="IsMouseOver"
-                                     Value="True">
+                         Value="True">
 
                                 <Setter TargetName="Root"
-                                        Property="Background"
-                                        Value="#2F8DFF"/>
+                            Property="Background"
+                            Value="#2F8DFF"/>
 
                             </Trigger>
 

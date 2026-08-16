@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace VERVE.Desktop.Services.Audio;
 
-namespace VERVE.Desktop.Services.Audio
+public interface IAudioService
 {
-    class IAudioService
-    {
-    }
+    bool IsListening { get; }
+
+    event EventHandler<float>? AmplitudeChanged;
+
+    void StartListening();
+
+    void StopListening();
 }

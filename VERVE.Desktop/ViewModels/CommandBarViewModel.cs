@@ -1,8 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using VERVE.Desktop.Services.AI;
+using VERVE.Desktop.Services.Audio;
 using VERVE.Desktop.Services.Core;
-using VERVE.Desktop.Services.Memory;
 
 namespace VERVE.Desktop.ViewModels;
 
@@ -10,28 +9,86 @@ public partial class CommandBarViewModel : ObservableObject
 {
     private readonly ChatStreamViewModel _chat;
     private readonly CoreStateService _core;
-    private readonly IAIService _ai;
-    private readonly IMemoryService _memory;
+    private readonly IAudioService _audio;
 
     public CommandBarViewModel(
         ChatStreamViewModel chat,
         CoreStateService core,
-        IAIService ai,
-        IMemoryService memory)
+        IAudioService audio)
     {
         _chat = chat;
         _core = core;
-        _ai = ai;
-        _memory = memory;
+        _audio = audio;
+
+        _audio.AmplitudeChanged += OnAmplitudeChanged;
     }
+
+    // ------------------------
+    // Command Text
+    // ------------------------
 
     [ObservableProperty]
     private string commandText = string.Empty;
 
+    // ------------------------
+    // Microphone
+    // ------------------------
+
+    [ObservableProperty]
+    private bool isMuted = true;
+
+    [ObservableProperty]
+    private double amplitude;
+
+    [RelayCommand]
+    private void ToggleMicrophone()
+    {
+        if (_audio.IsListening)
+        {
+            _audio.StopListening();
+
+            IsMuted = true;
+            Amplitude = 0;
+
+            _core.SetMuted();
+
+            return;
+        }
+
+        try
+        {
+            _audio.StartListening();
+
+            IsMuted = false;
+
+            _core.SetListening();
+        }
+        catch (Exception ex)
+        {
+            IsMuted = true;
+            Amplitude = 0;
+
+            _core.SetError();
+
+            System.Diagnostics.Debug.WriteLine(
+                $"Microphone error: {ex}");
+        }
+    }
+
+    private void OnAmplitudeChanged(
+        object? sender,
+        float value)
+    {
+        Amplitude = value;
+    }
+
+    // ------------------------
+    // Send Message
+    // ------------------------
+
     [RelayCommand]
     private async Task Send()
     {
-
         if (string.IsNullOrWhiteSpace(CommandText))
             return;
 
@@ -39,30 +96,19 @@ public partial class CommandBarViewModel : ObservableObject
 
         CommandText = string.Empty;
 
-        // Show user's message
         _chat.AddUserMessage(message);
 
-        // Save user's message
-        _memory.Remember($"USER: {message}");
-
-        // AI starts thinking
         _core.SetThinking();
 
-        // Ask AI
-        var reply = await _ai.ProcessAsync(message);
+        await Task.Delay(1200);
 
-        // Save AI reply
-        _memory.Remember($"VERVE: {reply}");
+        _chat.AddAssistantMessage(
+            "Hello Sir! I'm ready to help.");
 
-        // Show AI reply
-        _chat.AddAssistantMessage(reply);
-
-        // Speaking animation
         _core.SetSpeaking();
 
-        await Task.Delay(800);
+        await Task.Delay(1200);
 
-        // Back to idle
         _core.SetIdle();
     }
 }
