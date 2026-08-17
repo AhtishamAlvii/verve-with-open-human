@@ -1,4 +1,6 @@
-﻿namespace VERVE.Desktop.Services.Audio;
+﻿using System.IO;
+
+namespace VERVE.Desktop.Services.Audio;
 
 public interface IAudioService
 {
@@ -9,4 +11,8 @@ public interface IAudioService
     void StartListening();
 
     void StopListening();
+
+    Task<Stream> CaptureUtteranceAsync(
+        TimeSpan maximumDuration,
+        CancellationToken cancellationToken = default);
 }

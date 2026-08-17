@@ -4,9 +4,11 @@ public interface IVoiceSessionService
 {
     bool IsActive { get; }
 
-    void Start();
+    event EventHandler<bool>? ActiveStateChanged;
+
+    Task StartAsync(
+        TimeSpan maximumUtteranceDuration,
+        CancellationToken cancellationToken = default);
 
     void Stop();
-
-    event EventHandler<bool>? ActiveStateChanged;
 }

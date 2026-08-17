@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using VERVE.Desktop.Services.Voice;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VERVE.Desktop.Services.Audio;
 using VERVE.Desktop.Services.Core;
@@ -10,15 +11,21 @@ public partial class CommandBarViewModel : ObservableObject
     private readonly ChatStreamViewModel _chat;
     private readonly CoreStateService _core;
     private readonly IAudioService _audio;
+    private readonly IVoiceSessionService _voiceSession;
 
     public CommandBarViewModel(
-        ChatStreamViewModel chat,
-        CoreStateService core,
-        IAudioService audio)
+    ChatStreamViewModel chat,
+    CoreStateService core,
+    IAudioService audio,
+    IVoiceSessionService voiceSession)
     {
+
         _chat = chat;
         _core = core;
         _audio = audio;
+        _voiceSession = voiceSession;
+
+        _voiceSession.ActiveStateChanged += OnVoiceSessionStateChanged;
 
         _audio.AmplitudeChanged += OnAmplitudeChanged;
     }
@@ -41,27 +48,20 @@ public partial class CommandBarViewModel : ObservableObject
     private double amplitude;
 
     [RelayCommand]
-    private void ToggleMicrophone()
+    private async Task ToggleMicrophone()
     {
-        if (_audio.IsListening)
+        if (_voiceSession.IsActive)
         {
-            _audio.StopListening();
-
-            IsMuted = true;
-            Amplitude = 0;
-
-            _core.SetMuted();
-
+            _voiceSession.Stop();
             return;
         }
 
         try
         {
-            _audio.StartListening();
-
             IsMuted = false;
 
-            _core.SetListening();
+            await _voiceSession.StartAsync(
+                TimeSpan.FromSeconds(8));
         }
         catch (Exception ex)
         {
@@ -71,7 +71,7 @@ public partial class CommandBarViewModel : ObservableObject
             _core.SetError();
 
             System.Diagnostics.Debug.WriteLine(
-                $"Microphone error: {ex}");
+                $"Voice session error: {ex}");
         }
     }
 
@@ -80,6 +80,17 @@ public partial class CommandBarViewModel : ObservableObject
         float value)
     {
         Amplitude = value;
+    }
+    private void OnVoiceSessionStateChanged(
+    object? sender,
+    bool isActive)
+    {
+        IsMuted = !isActive;
+
+        if (!isActive)
+        {
+            Amplitude = 0;
+        }
     }
 
     // ------------------------

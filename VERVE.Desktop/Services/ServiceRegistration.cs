@@ -54,6 +54,10 @@ public static class ServiceRegistration
             IVoiceSessionService,
             VoiceSessionService>();
 
+        services.AddSingleton<
+            ISpeechRecognitionService,
+            WhisperSpeechRecognitionService>();
+
         // ------------------------
         // AI
         // ------------------------
