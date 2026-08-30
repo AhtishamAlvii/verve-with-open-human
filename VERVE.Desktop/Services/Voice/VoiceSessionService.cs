@@ -1,4 +1,5 @@
 ﻿using VERVE.Desktop.Services.AI;
+using VERVE.Desktop.Services.Voice;
 using VERVE.Desktop.Services.Audio;
 using VERVE.Desktop.Services.Core;
 using VERVE.Desktop.ViewModels;
@@ -12,6 +13,7 @@ public sealed class VoiceSessionService : IVoiceSessionService
     private readonly IAIService _ai;
     private readonly CoreStateService _core;
     private readonly ChatStreamViewModel _chat;
+    private readonly ISpeechSynthesisService _speechSynthesis;
 
     private bool _isActive;
 
@@ -23,12 +25,14 @@ public sealed class VoiceSessionService : IVoiceSessionService
         IAudioService audio,
         ISpeechRecognitionService speech,
         IAIService ai,
+        ISpeechSynthesisService speechSynthesis,
         CoreStateService core,
         ChatStreamViewModel chat)
     {
         _audio = audio;
         _speech = speech;
         _ai = ai;
+        _speechSynthesis = speechSynthesis;
         _core = core;
         _chat = chat;
     }
@@ -80,6 +84,10 @@ public sealed class VoiceSessionService : IVoiceSessionService
                 _core.SetSpeaking();
 
                 _chat.AddAssistantMessage(response);
+
+                await _speechSynthesis.SpeakAsync(
+                    response,
+                    cancellationToken);
             }
 
             _core.SetIdle();

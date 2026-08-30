@@ -58,6 +58,9 @@ public static class ServiceRegistration
             ISpeechRecognitionService,
             WhisperSpeechRecognitionService>();
 
+        services.AddSingleton<
+            ISpeechSynthesisService, 
+            WindowsSpeechSynthesisService>();
         // ------------------------
         // AI
         // ------------------------
